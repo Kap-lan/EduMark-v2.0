@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+
+    <meta charset="utf-8"/>
+
+    <meta
+        content="width=device-width, initial-scale=1.0"
+        name="viewport"
+    />
+
+    <title>EduMark - Camera Ready</title>
+
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+        rel="stylesheet"
+    />
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        primary: "#00236f",
+                        "primary-container": "#1e3a8a",
+
+                        surface: "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-highest": "#e0e3e5",
+
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#444651",
+
+                        "outline-variant": "#c5c5d3",
+
+                        "primary-fixed-dim": "#b6c4ff",
+
+                        "emerald-success": "#059669"
+
+                    },
+
+                    fontFamily: {
+
+                        inter: ["Inter", "sans-serif"]
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <style>
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+        }
+
+
+        .material-symbols-outlined {
+
+            font-variation-settings:
+                "FILL" 0,
+                "wght" 500,
+                "GRAD" 0,
+                "opsz" 24;
+
+        }
+
+
+        .animate-pulse-slow {
+
+            animation:
+                pulse
+                3s
+                cubic-bezier(0.4, 0, 0.6, 1)
+                infinite;
+
+        }
+
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+
+                opacity: 1;
+
+            }
+
+            50% {
+
+                opacity: .5;
+
+            }
+
+        }
+
+
+        .card-shadow {
+
+            box-shadow:
+                0px 4px 6px -1px rgba(0, 0, 0, 0.08),
+                0px 2px 4px -1px rgba(0, 0, 0, 0.05);
+
+        }
+
+    </style>
+
+</head>
+
+
+<body
+    class="bg-surface text-on-surface min-h-screen flex flex-col"
+>
+
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <header
+        class="bg-white w-full border-b border-slate-200 shadow-sm"
+    >
+
+        <div
+            class="flex items-center justify-between px-6 lg:px-8 max-w-7xl mx-auto h-16"
+        >
+
+
+            <!-- LOGO -->
+
+            <a
+                href="/"
+                class="flex items-center gap-3"
+            >
+
+                <div
+                    class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shadow-sm"
+                >
+
+                    <span
+                        class="material-symbols-outlined"
+                        style="font-variation-settings: 'FILL' 1;"
+                    >
+                        school
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="font-bold text-lg text-slate-900"
+                    >
+                        EduMark
+                    </div>
+
+
+                    <div
+                        class="text-[10px] font-medium text-slate-500"
+                    >
+                        AI-Assisted Examination Grading
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav
+                class="hidden md:flex items-center gap-2"
+            >
+
+                <a
+                    href="/"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-blue-700 transition"
+                >
+                    New Evaluation
+                </a>
+
+
+                <a
+                    href="/dashboard"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-blue-700 transition"
+                >
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main
+        class="flex-grow w-full max-w-6xl mx-auto px-6 lg:px-8 py-12 lg:py-16"
+    >
+
+
+        <!-- PAGE HEADER -->
+
+        <section
+            class="max-w-3xl mx-auto text-center mb-12"
+        >
+
+            <div
+                class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full mb-5 border border-emerald-200"
+            >
+
+                <span
+                    class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+                ></span>
+
+
+                <span
+                    class="text-xs font-bold uppercase tracking-wider"
+                >
+                    Ready for Capture
+                </span>
+
+            </div>
+
+
+            <h1
+                class="text-4xl lg:text-5xl font-bold tracking-tight text-blue-950 mb-4"
+            >
+                Camera Ready
+            </h1>
+
+
+            <p
+                class="text-lg text-slate-500 leading-8"
+            >
+                EduMark is ready to receive the student's answer.
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             WORKFLOW
+             ===================================================== -->
+
+        <section
+            class="max-w-3xl mx-auto mb-12"
+        >
+
+            <div
+                class="relative flex items-center justify-between"
+            >
+
+                <!-- LINE -->
+
+                <div
+                    class="absolute top-4 left-0 right-0 h-0.5 bg-slate-200"
+                ></div>
+
+
+                <!-- PREPARE -->
+
+                <div
+                    class="relative z-10 flex flex-col items-center gap-2 bg-surface px-3"
+                >
+
+                    <div
+                        class="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center shadow-sm"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-base"
+                        >
+                            check
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="text-xs font-semibold text-blue-700"
+                    >
+                        Prepare
+                    </span>
+
+                </div>
+
+
+                <!-- CAPTURE -->
+
+                <div
+                    class="relative z-10 flex flex-col items-center gap-2 bg-surface px-3"
+                >
+
+                    <div
+                        class="w-8 h-8 rounded-full bg-blue-950 text-white ring-4 ring-blue-100 flex items-center justify-center shadow-sm"
+                    >
+
+                        <span
+                            class="text-xs font-bold"
+                        >
+                            2
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="text-xs font-bold text-blue-950"
+                    >
+                        Capture
+                    </span>
+
+                </div>
+
+
+                <!-- AI EVALUATION -->
+
+                <div
+                    class="relative z-10 flex flex-col items-center gap-2 bg-surface px-3"
+                >
+
+                    <div
+                        class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center"
+                    >
+
+                        <span
+                            class="text-xs font-bold"
+                        >
+                            3
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="text-xs font-medium text-slate-500"
+                    >
+                        AI Evaluation
+                    </span>
+
+                </div>
+
+
+                <!-- REVIEW -->
+
+                <div
+                    class="relative z-10 flex flex-col items-center gap-2 bg-surface px-3"
+                >
+
+                    <div
+                        class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center"
+                    >
+
+                        <span
+                            class="text-xs font-bold"
+                        >
+                            4
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="text-xs font-medium text-slate-500"
+                    >
+                        Review
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CONTENT
+             ===================================================== -->
+
+        <section
+            class="max-w-3xl mx-auto space-y-6"
+        >
+
+
+            <!-- =================================================
+                 STUDENT INFORMATION
+                 ================================================= -->
+
+            <div
+                class="bg-white border border-slate-200 rounded-2xl p-6 card-shadow"
+            >
+
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
+                >
+
+
+                    <div
+                        class="flex items-center gap-4"
+                    >
+
+                        <div
+                            class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                person
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <p
+                                class="text-xs font-bold uppercase tracking-wider text-slate-400"
+                            >
+                                Student
+                            </p>
+
+
+                            <p
+                                class="mt-1 text-lg font-bold text-slate-900"
+                            >
+
+                                Student Number:
+
+                                {{ student_number }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-xl border border-emerald-200"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-lg"
+                        >
+                            check_circle
+                        </span>
+
+
+                        <span
+                            class="text-sm font-semibold"
+                        >
+                            Rubric loaded successfully
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CAMERA INSTRUCTION CARD
+                 ================================================= -->
+
+            <div
+                class="relative overflow-hidden bg-white border border-slate-200 rounded-2xl p-8 lg:p-12 card-shadow text-center"
+            >
+
+
+                <!-- DECORATIVE BACKGROUND -->
+
+                <div
+                    class="absolute -top-24 -right-24 w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-50 pointer-events-none"
+                ></div>
+
+
+                <div
+                    class="absolute -bottom-24 -left-24 w-64 h-64 bg-indigo-100 rounded-full blur-3xl opacity-50 pointer-events-none"
+                ></div>
+
+
+                <div
+                    class="relative z-10 flex flex-col items-center"
+                >
+
+
+                    <!-- CAMERA ICON -->
+
+                    <div
+                        class="w-24 h-24 rounded-full bg-blue-950 text-white flex items-center justify-center mb-7 shadow-lg"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-5xl"
+                            style="font-variation-settings: 'FILL' 1;"
+                        >
+                            photo_camera
+                        </span>
+
+                    </div>
+
+
+                    <!-- TITLE -->
+
+                    <h2
+                        class="text-2xl lg:text-3xl font-bold text-blue-950 mb-3"
+                    >
+                        Capture Student Answer
+                    </h2>
+
+
+                    <p
+                        class="max-w-xl text-base lg:text-lg leading-8 text-slate-500 mb-8"
+                    >
+
+                        Place the student's answer in front of the
+                        <strong class="text-slate-700">
+                            ESP32-CAM
+                        </strong>.
+
+                        When the answer is positioned correctly,
+                        press the physical capture/reset button
+                        on the ESP32-CAM.
+
+                    </p>
+
+
+                    <!-- INFORMATION -->
+
+                    <div
+                        class="w-full max-w-xl rounded-xl border border-blue-100 bg-blue-50 p-5 text-left"
+                    >
+
+                        <div
+                            class="flex items-start gap-3"
+                        >
+
+                            <span
+                                class="material-symbols-outlined text-blue-700 mt-0.5"
+                            >
+                                info
+                            </span>
+
+
+                            <div>
+
+                                <p
+                                    class="text-sm font-bold text-blue-950"
+                                >
+                                    What happens next?
+                                </p>
+
+
+                                <p
+                                    class="mt-1 text-sm leading-6 text-slate-600"
+                                >
+
+                                    EduMark will automatically receive
+                                    the captured image and begin the
+                                    AI evaluation. No image upload is
+                                    required on this page.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WAITING -->
+
+                    <div
+                        class="mt-8 flex flex-col items-center gap-3"
+                    >
+
+                        <div
+                            class="flex items-center gap-2"
+                        >
+
+                            <span
+                                class="w-2.5 h-2.5 rounded-full bg-blue-700 animate-pulse"
+                            ></span>
+
+
+                            <span
+                                class="w-2.5 h-2.5 rounded-full bg-blue-700 animate-pulse"
+                                style="animation-delay: 200ms;"
+                            ></span>
+
+
+                            <span
+                                class="w-2.5 h-2.5 rounded-full bg-blue-700 animate-pulse"
+                                style="animation-delay: 400ms;"
+                            ></span>
+
+                        </div>
+
+
+                        <p
+                            class="text-sm font-semibold text-slate-500 animate-pulse-slow"
+                        >
+                            Waiting for ESP32-CAM...
+                        </p>
+
+
+                        <p
+                            class="text-xs text-slate-400"
+                        >
+                            Press the physical button on the camera when ready.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PREPARE ANOTHER STUDENT
+                 ================================================= -->
+
+            <div
+                class="flex justify-center pt-2"
+            >
+
+                <a
+                    href="/"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition font-semibold text-sm shadow-sm"
+                >
+
+                    <span
+                        class="material-symbols-outlined text-lg"
+                    >
+                        arrow_back
+                    </span>
+
+                    Prepare Another Student
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer
+        class="bg-white border-t border-slate-200 mt-auto"
+    >
+
+        <div
+            class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+
+            <span
+                class="font-bold text-blue-950"
+            >
+                EduMark
+            </span>
+
+
+            <span
+                class="text-sm text-slate-400"
+            >
+                AI-Assisted Examination Grading
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "student_number": "23125015",
+        "question": "RAM Question Rubric \n \nQuestion: \nWhat is RAM? \n \nMaximum Marks: 5 \n \nMarking Criteria: \n \nTemporary memory: 2 marks \n \nStores data and programs currently being used: 2 marks \n \nRAM is volatile memory: 1 mark",
+        "image_path": "C:\\Users\\user\\Desktop\\EduMark v2.0\\evaluation_engine\\web\\uploads\\camera_23125015_1789634159.jpg",
+        "timestamp": "2026-09-17T10:36:06.974499",
+        "transcription": "Answers\n\n1. RAM stores temporal data while a program is running",
+        "ai_score": 4,
+        "maximum_score": 5,
+        "confidence": 0.85,
+        "feedback": "You correctly identified that RAM holds temporary data (2/2 marks) and that it stores data/programs currently in use while running (2/2 marks). However, you did not mention that RAM is volatile memory (0/1 mark).",
+        "missing_points": [
+            "RAM is volatile memory"
+        ],
+        "final_score": 5.0,
+        "reviewed": true,
+        "override_reason": "sufficient knowledge demontrated"
+    }
+]

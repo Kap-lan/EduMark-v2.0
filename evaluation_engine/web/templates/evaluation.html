@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduMark | Evaluation Review</title>
+
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600;700"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                "FILL" 0,
+                "wght" 500,
+                "GRAD" 0,
+                "opsz" 24;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <header
+        class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"
+    >
+
+        <div
+            class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10"
+        >
+
+            <!-- LOGO -->
+
+            <a
+                href="/"
+                class="flex items-center gap-3"
+            >
+
+                <div
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm"
+                >
+
+                    <span
+                        class="material-symbols-outlined"
+                    >
+                        school
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="text-xl font-extrabold tracking-tight text-slate-900"
+                    >
+                        EduMark
+                    </div>
+
+                    <div
+                        class="text-xs font-medium text-slate-500"
+                    >
+                        AI-Assisted Examination Grading
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="flex items-center gap-2">
+
+                <a
+                    href="/"
+                    class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                >
+                    New Evaluation
+                </a>
+
+
+                <a
+                    href="/dashboard"
+                    class="rounded-lg bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600"
+                >
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         MAIN
+         ================================================== -->
+
+    <main
+        class="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-14"
+    >
+
+
+        <!-- ==================================================
+             PAGE HEADER
+             ================================================== -->
+
+        <section class="mb-8">
+
+
+            <a
+                href="/dashboard"
+                class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-blue-600"
+            >
+
+                <span
+                    class="material-symbols-outlined text-lg"
+                >
+                    arrow_back
+                </span>
+
+                Back to Dashboard
+
+            </a>
+
+
+            <div
+                class="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+            >
+
+                <div>
+
+                    <div
+                        class="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-base"
+                        >
+                            grading
+                        </span>
+
+                        Evaluation Review
+
+                    </div>
+
+
+                    <h1
+                        class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
+                    >
+                        Student Evaluation
+                    </h1>
+
+
+                    <p
+                        class="mt-3 max-w-2xl text-lg leading-8 text-slate-500"
+                    >
+                        Review the AI recommendation before accepting
+                        the final grade.
+                    </p>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div>
+
+                    {% if not reviewed %}
+
+                        <span
+                            class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-sm font-bold text-amber-700"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                pending
+                            </span>
+
+                            Awaiting Review
+
+                        </span>
+
+
+                    {% elif evaluation.get("override_reason") %}
+
+                        <span
+                            class="inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-2 text-sm font-bold text-purple-700"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                edit
+                            </span>
+
+                            Overridden
+
+                        </span>
+
+
+                    {% else %}
+
+                        <span
+                            class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                check_circle
+                            </span>
+
+                            Approved
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             STUDENT INFORMATION
+             ================================================== -->
+
+        <section
+            class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+
+            <div
+                class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+
+                <div
+                    class="flex items-center gap-4"
+                >
+
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-2xl"
+                        >
+                            person
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-slate-400"
+                        >
+                            Student Number
+                        </p>
+
+
+                        <p
+                            class="mt-1 text-xl font-extrabold text-slate-900"
+                        >
+                            {{ evaluation.get("student_number", "Unknown") }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="text-sm text-slate-500"
+                >
+
+                    Evaluation #{{ evaluation.get("id", "-") }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             ANSWER + AI SCORE
+             ================================================== -->
+
+        <section
+            class="grid gap-6 lg:grid-cols-3"
+        >
+
+
+            <!-- STUDENT ANSWER -->
+
+            <div
+                class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+            >
+
+                <div
+                    class="mb-5 flex items-center gap-3"
+                >
+
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600"
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                        >
+                            article
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2
+                            class="font-bold text-slate-900"
+                        >
+                            Student Answer
+                        </h2>
+
+                        <p
+                            class="text-xs text-slate-400"
+                        >
+                            AI transcription of the captured response
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="rounded-xl border border-slate-200 bg-slate-50 p-6"
+                >
+
+                    <p
+                        class="whitespace-pre-wrap text-sm leading-7 text-slate-700"
+                    >
+                        {{ evaluation.get(
+                            "transcription",
+                            "No transcription available."
+                        ) }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AI RECOMMENDATION -->
+
+            <div
+                class="rounded-2xl bg-slate-900 p-7 text-white shadow-sm"
+            >
+
+                <div
+                    class="flex items-center gap-3"
+                >
+
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10"
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                        >
+                            auto_awesome
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-slate-400"
+                        >
+                            AI Recommendation
+                        </p>
+
+                        <h2
+                            class="font-bold"
+                        >
+                            Suggested Grade
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-8">
+
+                    <div
+                        class="text-5xl font-extrabold"
+                    >
+
+                        {{ evaluation.get(
+                            "ai_score",
+                            "-"
+                        ) }}
+
+                        <span
+                            class="text-2xl text-slate-400"
+                        >
+                            /
+                            {{ evaluation.get(
+                                "maximum_score",
+                                "-"
+                            ) }}
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        class="mt-3 text-sm text-slate-400"
+                    >
+
+                        AI confidence:
+
+                        <strong class="text-white">
+
+                            {{
+                                "%.0f"|format(
+                                    evaluation.get(
+                                        "confidence",
+                                        0
+                                    ) * 100
+                                )
+                            }}%
+
+                        </strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FEEDBACK + MISSING POINTS
+             ================================================== -->
+
+        <section
+            class="mt-6 grid gap-6 lg:grid-cols-2"
+        >
+
+
+            <!-- AI FEEDBACK -->
+
+            <div
+                class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+            >
+
+                <div
+                    class="mb-5 flex items-center gap-3"
+                >
+
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                        >
+                            feedback
+                        </span>
+
+                    </div>
+
+
+                    <h2
+                        class="font-bold text-slate-900"
+                    >
+                        AI Feedback
+                    </h2>
+
+                </div>
+
+
+                <p
+                    class="whitespace-pre-wrap text-sm leading-7 text-slate-600"
+                >
+                    {{ evaluation.get(
+                        "feedback",
+                        "No feedback available."
+                    ) }}
+                </p>
+
+            </div>
+
+
+
+            <!-- MISSING POINTS -->
+
+            <div
+                class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+            >
+
+                <div
+                    class="mb-5 flex items-center gap-3"
+                >
+
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                        >
+                            checklist
+                        </span>
+
+                    </div>
+
+
+                    <h2
+                        class="font-bold text-slate-900"
+                    >
+                        Missing Marking Points
+                    </h2>
+
+                </div>
+
+
+                {% if evaluation.get("missing_points") %}
+
+                    <ul class="space-y-3">
+
+                        {% for point in evaluation.get(
+                            "missing_points",
+                            []
+                        ) %}
+
+                            <li
+                                class="flex gap-3 text-sm leading-6 text-slate-600"
+                            >
+
+                                <span
+                                    class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600"
+                                >
+
+                                    <span
+                                        class="material-symbols-outlined text-sm"
+                                    >
+                                        close
+                                    </span>
+
+                                </span>
+
+                                {{ point }}
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p
+                        class="text-sm text-slate-500"
+                    >
+                        No missing marking points were identified.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FINAL GRADE
+             ================================================== -->
+
+        <section
+            class="mt-6 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+        >
+
+            <div
+                class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+            >
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase tracking-wider text-slate-400"
+                    >
+                        Final Grade
+                    </p>
+
+
+                    <div
+                        class="mt-2 text-4xl font-extrabold text-slate-900"
+                    >
+
+                        {{ evaluation.get(
+                            "final_score",
+                            "-"
+                        ) }}
+
+                        <span
+                            class="text-xl text-slate-400"
+                        >
+                            /
+                            {{ evaluation.get(
+                                "maximum_score",
+                                "-"
+                            ) }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                {% if evaluation.get("override_reason") %}
+
+                    <div
+                        class="max-w-xl rounded-xl bg-purple-50 p-4"
+                    >
+
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-purple-600"
+                        >
+                            Lecturer Override Reason
+                        </p>
+
+
+                        <p
+                            class="mt-1 text-sm leading-6 text-purple-900"
+                        >
+                            {{ evaluation.get(
+                                "override_reason"
+                            ) }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             LECTURER DECISION
+             ================================================== -->
+
+        {% if not reviewed %}
+
+            <section
+                class="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-7"
+            >
+
+                <div>
+
+                    <h2
+                        class="text-xl font-bold text-slate-900"
+                    >
+                        Lecturer Review
+                    </h2>
+
+
+                    <p
+                        class="mt-1 text-sm text-slate-500"
+                    >
+                        Review the AI recommendation and choose
+                        the final grade.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="mt-6 grid gap-4 sm:grid-cols-2"
+                >
+
+                    <!-- APPROVE -->
+
+                    <form
+                        action="/approve"
+                        method="POST"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="evaluation_id"
+                            value="{{ evaluation.get('id') }}"
+                        >
+
+
+                        <button
+                            type="submit"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-4 text-sm font-bold text-white transition hover:bg-emerald-700"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                check_circle
+                            </span>
+
+                            Approve AI Grade
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- OVERRIDE -->
+
+                    <button
+                        type="button"
+                        onclick="document.getElementById('override-section').scrollIntoView({behavior: 'smooth'});"
+                        class="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-4 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                        >
+                            edit
+                        </span>
+
+                        Override Grade
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 OVERRIDE FORM
+                 ================================================== -->
+
+            <section
+                id="override-section"
+                class="mt-6 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
+            >
+
+                <div class="mb-6">
+
+                    <h2
+                        class="text-lg font-bold text-slate-900"
+                    >
+                        Override Grade
+                    </h2>
+
+
+                    <p
+                        class="mt-1 text-sm text-slate-500"
+                    >
+                        Enter the grade you believe should be awarded
+                        and explain your decision.
+                    </p>
+
+                </div>
+
+
+                <form
+                    action="/submit_override"
+                    method="POST"
+                    class="grid gap-5 md:grid-cols-3"
+                >
+
+                    <input
+                        type="hidden"
+                        name="evaluation_id"
+                        value="{{ evaluation.get('id') }}"
+                    >
+
+
+                    <!-- FIX:
+                         The backend expects maximum_score.
+                         This hidden field now sends it.
+                    -->
+
+                    <input
+                        type="hidden"
+                        name="maximum_score"
+                        value="{{ evaluation.get('maximum_score', 0) }}"
+                    >
+
+
+                    <div>
+
+                        <label
+                            for="new_score"
+                            class="mb-2 block text-sm font-semibold text-slate-700"
+                        >
+                            New Score
+                        </label>
+
+
+                        <input
+                            id="new_score"
+                            type="number"
+                            name="new_score"
+                            min="0"
+                            max="{{ evaluation.get('maximum_score', 0) }}"
+                            step="1"
+                            required
+                            class="w-full rounded-xl border-slate-300 px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        >
+
+                    </div>
+
+
+                    <div class="md:col-span-2">
+
+                        <label
+                            for="reason"
+                            class="mb-2 block text-sm font-semibold text-slate-700"
+                        >
+                            Reason for Override
+                        </label>
+
+
+                        <textarea
+                            id="reason"
+                            name="reason"
+                            rows="3"
+                            required
+                            placeholder="Explain why the AI grade should be changed..."
+                            class="w-full rounded-xl border-slate-300 px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="md:col-span-3">
+
+                        <button
+                            type="submit"
+                            class="flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                save
+                            </span>
+
+                            Submit Override
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        {% else %}
+
+            <!-- ==================================================
+                 REVIEW COMPLETE
+                 ================================================== -->
+
+            <section
+                class="mt-6 rounded-2xl border border-emerald-100 bg-emerald-50 p-7"
+            >
+
+                <div
+                    class="flex items-start gap-4"
+                >
+
+                    <div
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600"
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                        >
+                            check_circle
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2
+                            class="font-bold text-slate-900"
+                        >
+                            Lecturer Review Complete
+                        </h2>
+
+
+                        <p
+                            class="mt-1 text-sm leading-6 text-slate-600"
+                        >
+
+                            This evaluation has been reviewed and the
+                            final grade has been recorded.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             FOOTER
+             ================================================== -->
+
+        <footer
+            class="mt-10 border-t border-slate-200 pt-6 text-center"
+        >
+
+            <p
+                class="text-xs text-slate-400"
+            >
+                EduMark · AI-Assisted Examination Grading
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+</body>
+
+</html>

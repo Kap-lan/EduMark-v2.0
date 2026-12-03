@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduMark | AI-Assisted Examination Grading</title>
+
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                "FILL" 0,
+                "wght" 500,
+                "GRAD" 0,
+                "opsz" 24;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <header
+        class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"
+    >
+
+        <div
+            class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10"
+        >
+
+            <!-- EduMark Logo -->
+
+            <a
+                href="/"
+                class="flex items-center gap-3"
+            >
+
+                <img
+                    src="https://lh3.googleusercontent.com/aida/AOfcidU0A0ZyF7XyU9qZ0l9X5nP4K4YjvJY4F0X6Yq4FfM5K3r3zKp0Qk3Kk7r7q1n0j0m4v5r6d7a8b9c0d1e2f3g4h5i6j7k8l9m0n1o2p3q4r5s6t7u8v9w0x1y2z3"
+                    alt="EduMark Logo"
+                    class="h-10 w-auto"
+                >
+
+                <div>
+
+                    <div
+                        class="text-xl font-extrabold tracking-tight text-slate-900"
+                    >
+                        EduMark
+                    </div>
+
+                    <div
+                        class="text-xs font-medium text-slate-500"
+                    >
+                        AI-Assisted Examination Grading
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav class="flex items-center gap-2">
+
+                <a
+                    href="/"
+                    class="rounded-lg bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600"
+                >
+                    New Evaluation
+                </a>
+
+                <a
+                    href="/dashboard"
+                    class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                >
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         MAIN
+         ================================================== -->
+
+    <main
+        class="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-14"
+    >
+
+
+        <!-- HERO -->
+
+        <section class="mb-10">
+
+            <div
+                class="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700"
+            >
+
+                <span
+                    class="material-symbols-outlined text-base"
+                >
+                    auto_awesome
+                </span>
+
+                AI-Powered Assessment
+
+            </div>
+
+
+            <h1
+                class="max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
+            >
+
+                Mark smarter.
+                <span class="text-blue-600">
+                    Review with confidence.
+                </span>
+
+            </h1>
+
+
+            <p
+                class="mt-4 max-w-2xl text-lg leading-8 text-slate-500"
+            >
+
+                Prepare an evaluation, capture the student's
+                handwritten answer using the EduMark camera,
+                and let AI analyse the response against your
+                marking rubric.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             MAIN WORKFLOW
+             ================================================== -->
+
+        <section
+            class="grid gap-6 lg:grid-cols-3"
+        >
+
+
+            <!-- ==================================================
+                 CAMERA EVALUATION
+                 ================================================== -->
+
+            <div
+                class="lg:col-span-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            >
+
+                <!-- Top section -->
+
+                <div
+                    class="border-b border-slate-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-7"
+                >
+
+                    <div
+                        class="flex items-start gap-4"
+                    >
+
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm"
+                        >
+
+                            <span
+                                class="material-symbols-outlined text-3xl"
+                            >
+                                photo_camera
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <div
+                                class="mb-1 text-xs font-bold uppercase tracking-wider text-blue-600"
+                            >
+                                Primary Workflow
+                            </div>
+
+
+                            <h2
+                                class="text-2xl font-bold text-slate-900"
+                            >
+                                New Camera Evaluation
+                            </h2>
+
+
+                            <p
+                                class="mt-1 text-sm leading-6 text-slate-500"
+                            >
+                                Prepare the evaluation below, then use the
+                                EduMark ESP32-CAM to capture the student's answer.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Form -->
+
+                <div class="p-7">
+
+
+                    <form
+                        action="/camera_prepare"
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="space-y-6"
+                    >
+
+
+                        <!-- STUDENT NUMBER -->
+
+                        <div>
+
+                            <label
+                                for="student_number"
+                                class="mb-2 block text-sm font-semibold text-slate-700"
+                            >
+                                Student Number
+                            </label>
+
+
+                            <input
+                                id="student_number"
+                                type="text"
+                                name="student_number"
+                                maxlength="8"
+                                pattern="[0-9]{8}"
+                                inputmode="numeric"
+                                placeholder="e.g. 12345678"
+                                required
+                                class="block w-full rounded-xl border-slate-300 px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            >
+
+
+                            <p
+                                class="mt-2 text-xs text-slate-400"
+                            >
+                                Enter the student's 8-digit student number.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- RUBRIC -->
+
+                        <div>
+
+                            <label
+                                for="rubric_pdf"
+                                class="mb-2 block text-sm font-semibold text-slate-700"
+                            >
+                                Marking Rubric
+                            </label>
+
+
+                            <label
+                                for="rubric_pdf"
+                                class="group flex cursor-pointer items-center gap-5 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-6 transition hover:border-blue-400 hover:bg-blue-50/40"
+                            >
+
+                                <div
+                                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-500"
+                                >
+
+                                    <span
+                                        class="material-symbols-outlined text-2xl"
+                                    >
+                                        picture_as_pdf
+                                    </span>
+
+                                </div>
+
+
+                                <div class="min-w-0 flex-1">
+
+                                    <div
+                                        class="text-sm font-semibold text-slate-700"
+                                    >
+                                        Choose marking rubric
+                                    </div>
+
+
+                                    <div
+                                        class="mt-1 text-xs leading-5 text-slate-400"
+                                    >
+                                        Upload the PDF containing the question
+                                        and marking criteria.
+                                    </div>
+
+                                </div>
+
+
+                                <span
+                                    class="shrink-0 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200"
+                                >
+                                    Browse
+                                </span>
+
+                            </label>
+
+
+                            <input
+                                id="rubric_pdf"
+                                type="file"
+                                name="rubric_pdf"
+                                accept=".pdf"
+                                required
+                                class="sr-only"
+                            >
+
+                        </div>
+
+
+
+                        <!-- CAMERA INFORMATION -->
+
+                        <div
+                            class="rounded-xl border border-blue-100 bg-blue-50/60 p-5"
+                        >
+
+                            <div
+                                class="flex gap-4"
+                            >
+
+                                <div
+                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600"
+                                >
+
+                                    <span
+                                        class="material-symbols-outlined"
+                                    >
+                                        photo_camera
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <h3
+                                        class="text-sm font-bold text-slate-800"
+                                    >
+                                        Your answer will be captured by the camera
+                                    </h3>
+
+
+                                    <p
+                                        class="mt-1 text-xs leading-5 text-slate-500"
+                                    >
+                                        You do not need to upload a student answer
+                                        image. EduMark will use the ESP32-CAM to
+                                        capture the handwritten response.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- SUBMIT -->
+
+                        <button
+                            type="submit"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-blue-100"
+                        >
+
+                            <span
+                                class="material-symbols-outlined text-xl"
+                            >
+                                photo_camera
+                            </span>
+
+                            Prepare Camera Evaluation
+
+                            <span
+                                class="material-symbols-outlined text-lg"
+                            >
+                                arrow_forward
+                            </span>
+
+                        </button>
+
+
+                        <p
+                            class="text-center text-xs text-slate-400"
+                        >
+                            The camera will capture the answer after
+                            the evaluation has been prepared.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 HOW IT WORKS
+                 ================================================== -->
+
+            <div
+                class="relative overflow-hidden rounded-2xl bg-slate-900 p-7 text-white shadow-sm"
+            >
+
+                <div
+                    class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-600/20 blur-3xl"
+                ></div>
+
+
+                <div
+                    class="absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl"
+                ></div>
+
+
+                <div class="relative">
+
+
+                    <div
+                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-2xl"
+                        >
+                            account_tree
+                        </span>
+
+                    </div>
+
+
+                    <h2
+                        class="text-xl font-bold"
+                    >
+                        How it works
+                    </h2>
+
+
+                    <p
+                        class="mt-2 text-sm leading-6 text-slate-300"
+                    >
+                        EduMark handles the process from answer capture
+                        through to lecturer review.
+                    </p>
+
+
+
+                    <!-- STEP 1 -->
+
+                    <div
+                        class="mt-8 flex gap-4"
+                    >
+
+                        <div
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold"
+                        >
+                            1
+                        </div>
+
+
+                        <div>
+
+                            <h3
+                                class="text-sm font-bold"
+                            >
+                                Prepare
+                            </h3>
+
+                            <p
+                                class="mt-1 text-xs leading-5 text-slate-400"
+                            >
+                                Enter the student number and upload
+                                the marking rubric.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STEP 2 -->
+
+                    <div
+                        class="mt-6 flex gap-4"
+                    >
+
+                        <div
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-sm font-bold"
+                        >
+                            2
+                        </div>
+
+
+                        <div>
+
+                            <h3
+                                class="text-sm font-bold"
+                            >
+                                Capture
+                            </h3>
+
+                            <p
+                                class="mt-1 text-xs leading-5 text-slate-400"
+                            >
+                                The ESP32-CAM captures the student's
+                                handwritten answer.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STEP 3 -->
+
+                    <div
+                        class="mt-6 flex gap-4"
+                    >
+
+                        <div
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold"
+                        >
+                            3
+                        </div>
+
+
+                        <div>
+
+                            <h3
+                                class="text-sm font-bold"
+                            >
+                                Analyse & Review
+                            </h3>
+
+                            <p
+                                class="mt-1 text-xs leading-5 text-slate-400"
+                            >
+                                AI evaluates the answer and the lecturer
+                                reviews the suggested grade.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CAMERA STATUS -->
+
+                    <div
+                        class="mt-8 rounded-xl border border-white/10 bg-white/5 p-4"
+                    >
+
+                        <div
+                            class="flex items-center gap-3"
+                        >
+
+                            <span
+                                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"
+                            >
+
+                                <span
+                                    class="material-symbols-outlined text-lg"
+                                >
+                                    wifi
+                                </span>
+
+                            </span>
+
+
+                            <div>
+
+                                <div
+                                    class="text-xs font-semibold"
+                                >
+                                    EduMark Camera
+                                </div>
+
+                                <div
+                                    class="mt-0.5 text-xs text-slate-400"
+                                >
+                                    Ready when you are
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             DASHBOARD LINK
+             ================================================== -->
+
+        <section
+            class="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row"
+        >
+
+            <div>
+
+                <h3
+                    class="font-bold text-slate-900"
+                >
+                    Review previous evaluations
+                </h3>
+
+                <p
+                    class="mt-1 text-sm text-slate-500"
+                >
+                    View grades, feedback and lecturer decisions.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/dashboard"
+                class="flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-200"
+            >
+
+                Open Lecturer Dashboard
+
+                <span
+                    class="material-symbols-outlined text-lg"
+                >
+                    arrow_forward
+                </span>
+
+            </a>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FOOTER
+             ================================================== -->
+
+        <footer
+            class="mt-10 border-t border-slate-200 pt-6 text-center"
+        >
+
+            <p
+                class="text-xs text-slate-400"
+            >
+                EduMark · AI-Assisted Examination Grading
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+</body>
+
+</html>
